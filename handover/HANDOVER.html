@@ -25,10 +25,10 @@
 <table>
 <tr><th>項目</th><th>值</th></tr>
 <tr><td>OS</td><td>Windows</td></tr>
-<tr><td>工作區</td><td><code>C:\Users\kiri\Documents\deepseek-harness\default-workspace</code></td></tr>
-<tr><td>EnergyPlus</td><td><code>C:\Users\kiri\AppData\Local\Programs\EnergyPlusV26-2-0\EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64</code></td></tr>
-<tr><td>Python(DSH runtime)</td><td><code>C:\Users\kiri\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe</code></td></tr>
-<tr><td>uv</td><td><code>C:\Users\kiri\.local\bin\uv.exe</code>(0.13.0)</td></tr>
+<tr><td>工作區</td><td><code>C:\Users\&lt;username&gt;\Documents\deepseek-harness\default-workspace</code></td></tr>
+<tr><td>EnergyPlus</td><td><code>C:\Users\&lt;username&gt;\AppData\Local\Programs\EnergyPlusV26-2-0\EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64</code></td></tr>
+<tr><td>Python(DSH runtime)</td><td><code>C:\Users\&lt;username&gt;\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe</code></td></tr>
+<tr><td>uv</td><td><code>C:\Users\&lt;username&gt;\.local\bin\uv.exe</code>(0.13.0)</td></tr>
 <tr><td>GitHub</td><td><code>gh</code> CLI 已登入(需要 <code>repo</code> 權限)</td></tr>
 <tr><td>代理</td><td>不用。前任留下的本機代理已停用,2026-10-30 已移除 git 全域 <code>http.proxy</code> / <code>https.proxy</code>,直連 GitHub 可 push</td></tr>
 <tr><td>git 身分</td><td>本機沒有設全域 <code>user.name</code> / <code>user.email</code>;<code>report/</code> 的 commit 用 <code>-c user.name=Tanna-qne -c user.email=Tanna-qne@users.noreply.github.com</code></td></tr>
@@ -98,7 +98,7 @@ IDF 模型 ──&gt; EnergyPlus-MCP(stdio JSON-RPC)──&gt; EnergyPlus 26.2 �
 <h2>5. 安裝與設定(可重建)</h2>
 <h3>5.1 EnergyPlus</h3>
 <p>下載 GitHub release <code>v26.2.0</code> 的 <code>EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip</code>,</p>
-<p>解壓到 <code>C:\Users\kiri\AppData\Local\Programs\EnergyPlusV26-2-0\</code>。</p>
+<p>解壓到 <code>C:\Users\&lt;username&gt;\AppData\Local\Programs\EnergyPlusV26-2-0\</code>。</p>
 <p>驗證:<code>energyplus.exe --version</code> → <code>EnergyPlus, Version 26.2.0-4bd7a1f26f</code>。</p>
 <p>注意:它自帶的 <code>WeatherData</code> 只有 5 個美國城市(Chicago / Tampa / San Francisco / Golden / Sterling)。</p>
 <p>要別的城市,去 climate.onebuilding.org 下載 EPW 放進 <code>WeatherData</code>。</p>
@@ -128,7 +128,7 @@ cd vendor/EnergyPlus-MCP/energyplus-mcp-server
 <p>另外把 <code>&lt;E+&gt;/DataSets/Window5DataFile.dat</code> 複製到</p>
 <p><code>vendor/EnergyPlus-MCP/energyplus-mcp-server/datasets/</code>(部分模型用相對路徑引用)。</p>
 <h3>5.3 接進 DeepSeek Harness</h3>
-<p>設定檔:<code>C:\Users\kiri\.dsh\profiles\desktop\cordis.patch.yml</code>(<strong>不要改 <code>cordis.yml</code> 本體</strong>)。</p>
+<p>設定檔:<code>C:\Users\&lt;username&gt;\.dsh\profiles\desktop\cordis.patch.yml</code>(<strong>不要改 <code>cordis.yml</code> 本體</strong>)。</p>
 <p><strong>新增 MCP 一定要包在 <code>insert:</code> 底下。</strong> patch 檔是「以 id 為目標的覆寫層」:直接寫 <code>- id: mcp-energyplus</code></p>
 <p>會被當成「修改既有的 mcp-energyplus」,找不到就警告後略過(舊版文件就是這樣寫,導致四個 MCP 全部沒載入)。</p>
 <p>可以用 <code>dsh --dump-config</code> 檢查:出現 <code>entry &quot;…&quot; not found</code> 就是寫錯了。</p>
@@ -139,11 +139,11 @@ cd vendor/EnergyPlus-MCP/energyplus-mcp-server
       config:
         serverName: energyplus
         transport: stdio
-        command: &quot;C:/Users/kiri/Documents/deepseek-harness/default-workspace/vendor/EnergyPlus-MCP/energyplus-mcp-server/.venv/Scripts/python.exe&quot;
+        command: &quot;C:/Users/&lt;username&gt;/Documents/deepseek-harness/default-workspace/vendor/EnergyPlus-MCP/energyplus-mcp-server/.venv/Scripts/python.exe&quot;
         args: [ &quot;-m&quot;, &quot;energyplus_mcp_server.server&quot; ]
-        cwd: &quot;C:/Users/kiri/Documents/deepseek-harness/default-workspace/vendor/EnergyPlus-MCP/energyplus-mcp-server&quot;
+        cwd: &quot;C:/Users/&lt;username&gt;/Documents/deepseek-harness/default-workspace/vendor/EnergyPlus-MCP/energyplus-mcp-server&quot;
         env:
-          EPLUS_IDD_PATH: &quot;C:/Users/kiri/AppData/Local/Programs/EnergyPlusV26-2-0/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64/Energy+.idd&quot;
+          EPLUS_IDD_PATH: &quot;C:/Users/&lt;username&gt;/AppData/Local/Programs/EnergyPlusV26-2-0/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64/Energy+.idd&quot;
 </pre>
 <p>patch 層會熱重載,存檔後不用重開 DSH;工具以 <code>mcp__energyplus__</code> 前綴出現(2026-10-31 實測 35 個)。</p>
 <p>改之前的版本存在 <code>cordis.patch.yml.bak-before-insert</code>。</p>
@@ -281,7 +281,7 @@ cd vendor/EnergyPlus-MCP/energyplus-mcp-server
 <hr>
 <h2>11. 檔案索引(絕對路徑)</h2>
 <pre>
-C:\Users\kiri\Documents\deepseek-harness\default-workspace\
+C:\Users\&lt;username&gt;\Documents\deepseek-harness\default-workspace\
 ├─ batch_driver.py
 ├─ sensitivity.py
 ├─ db_import.py
@@ -329,7 +329,7 @@ get_error_logs, clear_logs, upgrade_insulation, upgrade_hvac_efficiency
 <hr>
 <h2>13. 附錄 B:常用指令</h2>
 <p>Python 一律用:</p>
-<p><code>C:\Users\kiri\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe</code></p>
+<p><code>C:\Users\&lt;username&gt;\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe</code></p>
 <pre>
 python batch_driver.py           # 11 個模型批量模擬 -&gt; batch/
 python scan/scan.py              # 措施掃描 -&gt; scan/

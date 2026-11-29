@@ -47,5 +47,5 @@ GroundHeatTransfer 這類物件不像 HVACTemplate 會被 eppy 自動偵測, 不
 
 ## EnergyPlus 本體
 
-`C:/Users/kiri/AppData/Local/Programs/EnergyPlusV26-2-0/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64`
+`C:/Users/<username>/AppData/Local/Programs/EnergyPlusV26-2-0/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64`
 (可攜版,免安裝、不需管理員)

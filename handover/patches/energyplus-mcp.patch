@@ -51,7 +51,7 @@ index f57459f..7ca40f5 100644
 +            if os.name == "nt":
 +                default_installation = os.getenv(
 +                    "EPLUS_HOME",
-+                    r"C:/Users/kiri/AppData/Local/Programs/EnergyPlusV26-2-0/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64",
++                    os.path.expandvars(r"%LOCALAPPDATA%/Programs/EnergyPlusV26-2-0/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64"),
 +                )
 +            else:
 +                default_installation = "/app/software/EnergyPlusV26-1-0"

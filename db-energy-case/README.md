@@ -31,7 +31,7 @@ python dbcase.py runs --area 120 --out results.csv
 已安裝可攜版 **EnergyPlus 26.2.0**:
 
 ```
-C:\Users\kiri\AppData\Local\Programs\EnergyPlusV26-2-0\EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64\energyplus.exe
+C:\Users\<username>\AppData\Local\Programs\EnergyPlusV26-2-0\EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64\energyplus.exe
 ```
 
 範例模型 + 氣象檔直接跑:

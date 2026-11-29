@@ -4,11 +4,11 @@
 他給你建築的描述或 DB 匯出的檔案,你負責跑出報告,再用白話告訴他結果。
 程式都已經寫好,也測過了。**你的工作是執行和解讀,不是重寫。**
 
-工作區:`C:\Users\kiri\Documents\deepseek-harness\default-workspace`(以下路徑都相對於這裡)
+工作區:`C:\Users\<username>\Documents\deepseek-harness\default-workspace`(以下路徑都相對於這裡)
 
 ## 1. 先記住這幾件事
 
-- **Python 一律用主 runtime**:`C:\Users\kiri\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe`。
+- **Python 一律用主 runtime**:`C:\Users\<username>\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe`。
   不要用 `tools/modeler/.venv` 或 MCP 的 venv 去跑根目錄的腳本。原因是由 venv 啟動的 E+ Transition 會當掉。
 - **PowerShell 先執行** `[Console]::OutputEncoding=[Text.Encoding]::UTF8`,不然中文輸出會變亂碼。
 - **模擬很慢**:一棟建築約 3–10 分鐘,多方案會更久,`tests/smoke.py` 約 45 分鐘。
@@ -106,7 +106,7 @@
   - 實際跑的是 `db_models/hospital/run/` 裡 Tampa 的兩個檔。
 - **執行方式**:
   ```
-  $env:EPW = "C:\Users\kiri\AppData\Local\Programs\EnergyPlusV26-2-0\EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64\WeatherData\USA_FL_Tampa.Intl.AP.722110_TMY3.epw"
+  $env:EPW = "C:\Users\<username>\AppData\Local\Programs\EnergyPlusV26-2-0\EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64\WeatherData\USA_FL_Tampa.Intl.AP.722110_TMY3.epw"
   python db_import.py db_models/hospital/run
   ```
   - 會自動從 22.1 升級到 26.2。兩個模型加上全部措施,約 25 分鐘。

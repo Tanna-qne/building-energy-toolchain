@@ -19,9 +19,10 @@ namespace DB.Extensibility.Scripts
 {
     public class AfterSimReport : ScriptBase, IScript
     {
-        // Change these two paths on another computer
-        const string Workspace = @"C:\Users\kiri\Documents\deepseek-harness\default-workspace";
-        const string Python = @"C:\Users\kiri\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe";
+        // Paths under the current user's profile; change them if the workspace or Python is elsewhere
+        static readonly string Home = System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile);
+        static readonly string Workspace = System.IO.Path.Combine(Home, @"Documents\deepseek-harness\default-workspace");
+        static readonly string Python = System.IO.Path.Combine(Home, @".dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe");
 
         public override void AfterEnergySimulation()
         {
